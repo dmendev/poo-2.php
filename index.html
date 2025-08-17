@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<!-- saved from url=(0156)https://page.gensparksite.com/docs_agent/30156fae-7e0c-4d9a-817b-47f99bfb3bf9/36ff1214-016e-4875-b20e-7e25aaefc84a/86b6cb1a-6e6b-48cf-b5ec-d4e1a5db57ea.html -->
+<html lang="es" data-theme="light" style="">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación Orientada a Objetos en PHP - Capítulos 5-8</title>
+  <link rel="stylesheet" href="./index_files/pico.min.css">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    body {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 32px 80px;
+      position: relative;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 60px 0;
+      border-bottom: 3px solid #e74c3c;
+      margin-bottom: 40px;
+    }
+
+    .cover h1 {
+      font-size: 2.8em;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .cover .subtitle {
+      font-size: 1.4em;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .cover .author {
+      font-size: 1.1em;
+      color: #34495e;
+      font-style: italic;
+    }
+
+    .toc {
+      background: #f8f9fa;
+      padding: 30px;
+      border-left: 5px solid #e74c3c;
+      margin: 30px 0;
+    }
+
+    .toc h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .toc ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .toc li {
+      padding: 8px 0;
+      border-bottom: 1px dotted #bdc3c7;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #e74c3c;
+      font-weight: 500;
+    }
+
+    .toc .current-section {
+      background: #e74c3c;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-left: 10px;
+      font-size: 0.8em;
+    }
+
+    .chapter {
+      margin: 50px 0;
+      padding: 30px 0;
+      border-top: 2px solid #ecf0f1;
+    }
+
+    .chapter h2 {
+      color: #2c3e50;
+      font-size: 2.2em;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #e74c3c;
+    }
+
+    .chapter h3 {
+      color: #34495e;
+      font-size: 1.6em;
+      margin: 30px 0 20px 0;
+    }
+
+    .chapter h4 {
+      color: #2c3e50;
+      font-size: 1.3em;
+      margin: 25px 0 15px 0;
+    }
+
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 25px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      border-left: 5px solid #e74c3c;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .code-block .comment {
+      color: #95a5a6;
+    }
+
+    .code-block .keyword {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    .code-block .string {
+      color: #f39c12;
+    }
+
+    .code-block .variable {
+      color: #3498db;
+    }
+
+    .flowchart {
+      background: #ffffff;
+      border: 2px solid #bdc3c7;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .flowchart-box {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      border: 2px solid #e74c3c;
+      background: #ecf0f1;
+      font-weight: 500;
+    }
+
+    .flowchart-diamond {
+      display: inline-block;
+      padding: 15px 20px;
+      margin: 10px;
+      background: #f39c12;
+      color: white;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .flowchart-arrow {
+      font-size: 24px;
+      color: #e74c3c;
+      margin: 10px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid #bdc3c7;
+      padding: 15px;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: #e74c3c;
+      color: white;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .exercise-box {
+      background: #e8f5e8;
+      border: 2px solid #27ae60;
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .exercise-box h4 {
+      color: #27ae60;
+      margin-bottom: 15px;
+    }
+
+    .tip-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .tip-box h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+
+    .warning-box {
+      background: #f8d7da;
+      border: 2px solid #dc3545;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .warning-box h4 {
+      color: #721c24;
+      margin-bottom: 10px;
+    }
+
+    .output-box {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      padding: 15px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      border-radius: 5px;
+    }
+
+    .solution-button {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 15px 0;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .file-tree {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      padding: 20px;
+      margin: 20px 0;
+      font-family: 'Courier New', monospace;
+      border-radius: 5px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 1199px) and (min-width: 768px) {
+      body {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        max-width: 95%;
+        padding: 20px 16px;
+      }
+    }
+  </style>
+  <script>
+    function toggleSolution(id) {
+      const solution = document.getElementById(id);
+      if (solution.style.display === 'none' || solution.style.display === '') {
+        solution.style.display = 'block';
+      } else {
+        solution.style.display = 'none';
+      }
+    }
+  </script>
+</head>
+
+<body style="">
+  <div class="cover">
+    <h1 style="font-size: 14px; text-align: right">
+      <strong>Programación Fullstack ITI 2025 - Prof. Diego Méndez</strong>
+    </h1>
+    <h1>Programación Orientada a Objetos en PHP</h1>
+  </div>
+
+  <div class="toc">
+    <h2>📚 Tabla de Contenidos</h2>
+    <ul>
+      <li><a href="#polimorfismo">5. Polimorfismo</a> </li>
+      <li>
+        <a href="#estaticos">6. Métodos y Propiedades Estáticas</a> 
+      </li>
+      <li><a href="#namespaces">7. Namespaces y Autoloading</a>
+      </li>
+      <li><a href="#patrones">8. Patrones de Diseño Comunes</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="chapter" id="polimorfismo">
+    <h2>🔄 5. Polimorfismo</h2>
+
+    <h3>¿Qué es el polimorfismo?</h3>
+    <p>
+      El <strong>polimorfismo</strong> es la capacidad que tienen diferentes objetos de responder a la misma interfaz
+      de manera distinta. La palabra viene del griego "poly" (muchas) y "morph" (formas), literalmente "muchas
+      formas".
+    </p>
+
+    <div class="tip-box">
+      <h4>🌟 Ejemplos del mundo real</h4>
+      <ul>
+        <li><strong>Control remoto:</strong> El botón "encender" funciona igual en TV, radio, aire acondicionado</li>
+        <li>
+          <strong>Instrumentos musicales:</strong> Todos se "tocan", pero piano, guitarra y violín suenan diferente
+        </li>
+        <li><strong>Vehículos:</strong> Auto, moto, bicicleta - todos se "conducen" pero de manera diferente</li>
+        <li><strong>Animales:</strong> Perro, gato, pájaro - todos "hacen sonido" pero cada uno único</li>
+      </ul>
+    </div>
+
+    <div class="flowchart">
+      <h4>Polimorfismo en Acción</h4>
+      <div class="flowchart-box">MISMA INTERFAZ<br><small>procesar()</small></div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-diamond">Polimorfismo</div>
+      <div class="flowchart-arrow">↓</div>
+      <div style="display: flex; justify-content: space-around; margin: 20px 0">
+        <div class="flowchart-box">PayPal<br><small>procesar() → API PayPal</small></div>
+        <div class="flowchart-box">Stripe<br><small>procesar() → API Stripe</small></div>
+        <div class="flowchart-box">Efectivo<br><small>procesar() → Código</small></div>
+      </div>
+      <div style="text-align: center; margin-top: 20px; font-size: 14px; color: #7f8c8d">
+        Mismo método, diferentes implementaciones<br>
+        El código cliente no necesita saber los detalles internos
+      </div>
+    </div>
+
+    <h3>Interfaces en PHP</h3>
+    <p>
+      Una <strong>interfaz</strong> define un contrato que las clases deben cumplir. Especifica qué métodos debe tener
+      una clase, pero no cómo implementarlos.
+    </p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Interfaz que define el contrato para procesar pagos</span>
+      <span class="keyword">interface</span> <span class="variable">ProcesadorPago</span> {
+      <span class="keyword">public function</span> <span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datosCliente</span>): <span
+        class="keyword">array</span>;
+      <span class="keyword">public function</span> <span class="variable">validarDatos</span>(<span class="variable">$datos</span>): <span class="keyword">bool</span>; <span class="keyword">public
+        function</span>
+      <span class="variable">obtenerTarifas</span>(): <span class="keyword">float</span>;
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>():
+      <span class="keyword">string</span>; }
+
+      <span class="comment">// Clase que implementa la interfaz</span>
+      <span class="keyword">class</span> <span class="variable">PayPal</span> <span class="keyword">implements</span>
+      <span class="variable">ProcesadorPago</span> { <span class="keyword">private</span>
+      <span class="variable">$apiKey</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$apiKey</span>) { <span class="variable">$this</span>-&gt;<span
+        class="variable">apiKey</span> =
+      <span class="variable">$apiKey</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datosCliente</span>): <span
+        class="keyword">array</span> {
+      <span class="comment">// Implementación específica de PayPal</span>
+      <span class="keyword">echo</span> <span class="string">"🔄 Procesando $"</span> .
+      <span class="variable">$cantidad</span> . <span class="string">" vía PayPal\n"</span>;
+      <span class="keyword">return</span> [<span class="string">'exito'</span> =&gt;
+      <span class="keyword">true</span>, <span class="string">'id'</span> =&gt; <span class="string">'PP_'</span> .
+      <span class="keyword">uniqid</span>()]; }
+
+      <span class="keyword">public function</span> <span class="variable">validarDatos</span>(<span class="variable">$datos</span>): <span class="keyword">bool</span> { <span
+        class="keyword">return</span>
+      <span class="keyword">isset</span>(<span class="variable">$datos</span>[<span class="string">'email'</span>]); }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerTarifas</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> 0.034;
+      <span class="comment">// 3.4%</span>
+      }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">"PayPal"</span>;
+      } }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Sistema completo de procesamiento de pagos</h3>
+    <p>Implementemos un sistema completo con múltiples procesadores:</p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Interfaz principal</span>
+      <span class="keyword">interface</span> <span class="variable">ProcesadorPago</span> {
+      <span class="keyword">public function</span> <span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datosCliente</span>): <span
+        class="keyword">array</span>;
+      <span class="keyword">public function</span> <span class="variable">validarDatos</span>(<span class="variable">$datos</span>): <span class="keyword">bool</span>; <span class="keyword">public
+        function</span>
+      <span class="variable">obtenerTarifas</span>(): <span class="keyword">float</span>;
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>():
+      <span class="keyword">string</span>; }
+
+      <span class="comment">// Implementación PayPal</span>
+      <span class="keyword">class</span> <span class="variable">PayPal</span> <span class="keyword">implements</span>
+      <span class="variable">ProcesadorPago</span> { <span class="keyword">private</span>
+      <span class="variable">$apiKey</span>; <span class="keyword">private</span>
+      <span class="variable">$sandboxMode</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$apiKey</span>, <span class="variable">$sandbox</span> = <span
+        class="keyword">true</span>) {
+      <span class="variable">$this</span>-&gt;<span class="variable">apiKey</span> =
+      <span class="variable">$apiKey</span>; <span class="variable">$this</span>-&gt;<span class="variable">sandboxMode</span>
+      = <span class="variable">$sandbox</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datosCliente</span>): <span
+        class="keyword">array</span> {
+      <span class="keyword">if</span> (!<span class="variable">$this</span>-&gt;<span class="variable">validarDatos</span>(<span class="variable">$datosCliente</span>)) { <span
+        class="keyword">return</span> [<span class="string">'exito'</span>
+      =&gt; <span class="keyword">false</span>, <span class="string">'error'</span> =&gt;
+      <span class="string">'Email inválido'</span>]; }
+
+      <span class="keyword">echo</span> <span class="string">"🔄 Conectando con PayPal API...\n"</span>;
+      <span class="variable">$tarifa</span> = <span class="variable">$cantidad</span> *
+      <span class="variable">$this</span>-&gt;<span class="variable">obtenerTarifas</span>();
+      <span class="variable">$transaccionId</span> = <span class="string">'PP_'</span> .
+      <span class="keyword">uniqid</span>();
+
+      <span class="keyword">echo</span> <span class="string">"✅ Pago procesado vía PayPal\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"💰 Cantidad: $"</span> .
+      <span class="variable">$cantidad</span> . <span class="string">" + Tarifa: $"</span> .
+      <span class="keyword">number_format</span>(<span class="variable">$tarifa</span>, 2) .
+      <span class="string">"\n"</span>;
+
+      <span class="keyword">return</span> [ <span class="string">'exito'</span> =&gt;
+      <span class="keyword">true</span>, <span class="string">'transaccion_id'</span> =&gt;
+      <span class="variable">$transaccionId</span>, <span class="string">'metodo'</span> =&gt;
+      <span class="string">'PayPal'</span>
+      ]; }
+
+      <span class="keyword">public function</span> <span class="variable">validarDatos</span>(<span class="variable">$datos</span>): <span class="keyword">bool</span> { <span
+        class="keyword">return</span>
+      <span class="keyword">isset</span>(<span class="variable">$datos</span>[<span class="string">'email'</span>])
+      &amp;&amp; <span class="keyword">filter_var</span>(<span class="variable">$datos</span>[<span class="string">'email'</span>], FILTER_VALIDATE_EMAIL); }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerTarifas</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> 0.034;
+      <span class="comment">// 3.4%</span>
+      }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">"PayPal"</span>;
+      } }
+
+      <span class="comment">// Implementación Stripe</span>
+      <span class="keyword">class</span> <span class="variable">Stripe</span> <span class="keyword">implements</span>
+      <span class="variable">ProcesadorPago</span> { <span class="keyword">private</span>
+      <span class="variable">$secretKey</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$secretKey</span>) { <span class="variable">$this</span>-&gt;<span
+        class="variable">secretKey</span> =
+      <span class="variable">$secretKey</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datosCliente</span>): <span
+        class="keyword">array</span> {
+      <span class="keyword">if</span> (!<span class="variable">$this</span>-&gt;<span class="variable">validarDatos</span>(<span class="variable">$datosCliente</span>)) { <span
+        class="keyword">return</span> [<span class="string">'exito'</span>
+      =&gt; <span class="keyword">false</span>, <span class="string">'error'</span> =&gt;
+      <span class="string">'Datos de tarjeta inválidos'</span>]; }
+
+      <span class="keyword">echo</span> <span class="string">"🔄 Procesando con Stripe API...\n"</span>;
+      <span class="variable">$tarifa</span> = <span class="variable">$cantidad</span> *
+      <span class="variable">$this</span>-&gt;<span class="variable">obtenerTarifas</span>() + 0.30;
+      <span class="variable">$transaccionId</span> = <span class="string">'ch_'</span> .
+      <span class="keyword">uniqid</span>();
+
+      <span class="keyword">echo</span> <span class="string">"✅ Pago procesado vía Stripe\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"💳 Tarjeta: ****"</span> .
+      <span class="keyword">substr</span>(<span class="variable">$datosCliente</span>[<span class="string">'numero_tarjeta'</span>], -4) . <span class="string">"\n"</span>; <span
+        class="keyword">echo</span>
+      <span class="string">"💰 Cantidad: $"</span> . <span class="variable">$cantidad</span> .
+      <span class="string">" + Tarifa: $"</span> . <span class="keyword">number_format</span>(<span class="variable">$tarifa</span>, 2) . <span class="string">"\n"</span>;
+
+      <span class="keyword">return</span> [ <span class="string">'exito'</span> =&gt;
+      <span class="keyword">true</span>, <span class="string">'transaccion_id'</span> =&gt;
+      <span class="variable">$transaccionId</span>, <span class="string">'metodo'</span> =&gt;
+      <span class="string">'Stripe'</span>
+      ]; }
+
+      <span class="keyword">public function</span> <span class="variable">validarDatos</span>(<span class="variable">$datos</span>): <span class="keyword">bool</span> { <span
+        class="keyword">return</span>
+      <span class="keyword">isset</span>(<span class="variable">$datos</span>[<span class="string">'numero_tarjeta'</span>]) &amp;&amp; <span class="keyword">isset</span>(<span
+        class="variable">$datos</span>[<span class="string">'cvv'</span>]) &amp;&amp; <span class="keyword">strlen</span>(<span class="variable">$datos</span>[<span
+        class="string">'numero_tarjeta'</span>]) &gt;= 13; }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerTarifas</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> 0.029;
+      <span class="comment">// 2.9%</span>
+      }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">"Stripe"</span>;
+      } }
+
+      <span class="comment">// Procesador principal que usa polimorfismo</span>
+      <span class="keyword">class</span> <span class="variable">ProcesadorPagos</span> {
+      <span class="keyword">private</span> <span class="variable">$procesadores</span> = [];
+
+      <span class="keyword">public function</span> <span class="variable">agregarProcesador</span>(<span class="variable">ProcesadorPago</span>
+      <span class="variable">$procesador</span>) { <span class="variable">$this</span>-&gt;<span class="variable">procesadores</span>[] = <span class="variable">$procesador</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">mostrarOpciones</span>() {
+      <span class="keyword">echo</span> <span class="string">"💳 Métodos de pago disponibles:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="variable">$this</span>-&gt;<span class="variable">procesadores</span>
+      <span class="keyword">as</span> <span class="variable">$index</span> =&gt;
+      <span class="variable">$procesador</span>) { <span class="variable">$tarifa</span> =
+      <span class="variable">$procesador</span>-&gt;<span class="variable">obtenerTarifas</span>() * 100;
+      <span class="keyword">echo</span> (<span class="variable">$index</span> + 1) .
+      <span class="string">". "</span> . <span class="variable">$procesador</span>-&gt;<span class="variable">obtenerNombre</span>() . <span class="string">" (Tarifa: "</span> . <span
+        class="keyword">number_format</span>(<span class="variable">$tarifa</span>, 1) . <span class="string">"%)\n"</span>; } }
+
+      <span class="keyword">public function</span> <span class="variable">procesarConMetodo</span>(<span class="variable">$indice</span>, <span class="variable">$cantidad</span>, <span
+        class="variable">$datos</span>) {
+      <span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$this</span>-&gt;<span class="variable">procesadores</span>[<span class="variable">$indice</span>])) {
+      <span class="variable">$procesador</span> = <span class="variable">$this</span>-&gt;<span class="variable">procesadores</span>[<span class="variable">$indice</span>]; <span
+        class="keyword">return</span>
+      <span class="variable">$procesador</span>-&gt;<span class="variable">procesarPago</span>(<span class="variable">$cantidad</span>, <span class="variable">$datos</span>); } <span
+        class="keyword">return</span> [<span class="string">'exito'</span>
+      =&gt; <span class="keyword">false</span>, <span class="string">'error'</span> =&gt;
+      <span class="string">'Método no encontrado'</span>]; } }
+
+      <span class="comment">// Ejemplo de uso</span>
+      <span class="variable">$procesador</span> = <span class="keyword">new</span>
+      <span class="variable">ProcesadorPagos</span>(); <span class="variable">$procesador</span>-&gt;<span class="variable">agregarProcesador</span>(<span class="keyword">new</span> <span
+        class="variable">PayPal</span>(<span class="string">'api_key_123'</span>)); <span class="variable">$procesador</span>-&gt;<span class="variable">agregarProcesador</span>(<span
+        class="keyword">new</span>
+      <span class="variable">Stripe</span>(<span class="string">'sk_test_123'</span>));
+
+      <span class="variable">$procesador</span>-&gt;<span class="variable">mostrarOpciones</span>();
+
+      <span class="comment">// Procesar con PayPal</span>
+      <span class="variable">$datosPayPal</span> = [<span class="string">'email'</span> =&gt;
+      <span class="string">'cliente@email.com'</span>]; <span class="variable">$resultado</span> =
+      <span class="variable">$procesador</span>-&gt;<span class="variable">procesarConMetodo</span>(0, 100,
+      <span class="variable">$datosPayPal</span>);
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      Salida esperada: <br>
+      💳 Métodos de pago disponibles:  <br>
+      1. PayPal (Tarifa: 3.4%)  <br>
+      2. Stripe (Tarifa: 2.9%)  <br>
+      🔄 Conectando con PayPal API...  <br>
+      ✅ Pago procesado vía PayPal  <br>
+      💰 Cantidad: $100 + Tarifa: $3.40 <br>
+    </div>
+
+    <h3>Sistema de formas geométricas</h3>
+    <p>Otro ejemplo clásico de polimorfismo:</p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Clase abstracta para formas geométricas</span>
+      <span class="keyword">abstract class</span> <span class="variable">Forma</span> {
+      <span class="keyword">protected</span> <span class="variable">$color</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$color</span>) { <span class="variable">$this</span>-&gt;<span
+        class="variable">color</span> =
+      <span class="variable">$color</span>; }
+
+      <span class="comment">// Métodos abstractos que deben implementar las clases hijas</span>
+      <span class="keyword">abstract public function</span> <span class="variable">calcularArea</span>():
+      <span class="keyword">float</span>; <span class="keyword">abstract public function</span>
+      <span class="variable">calcularPerimetro</span>(): <span class="keyword">float</span>;
+      <span class="keyword">abstract public function</span> <span class="variable">dibujar</span>():
+      <span class="keyword">string</span>;
+
+      <span class="comment">// Método concreto compartido</span>
+      <span class="keyword">public function</span> <span class="variable">obtenerInfo</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">"Forma "</span> .
+      <span class="variable">$this</span>-&gt;<span class="variable">color</span> .
+      <span class="string">", Área: "</span> . <span class="keyword">number_format</span>(<span class="variable">$this</span>-&gt;<span class="variable">calcularArea</span>(), 2) . <span
+        class="string">", Perímetro: "</span> .
+      <span class="keyword">number_format</span>(<span class="variable">$this</span>-&gt;<span class="variable">calcularPerimetro</span>(), 2); } }
+
+      <span class="comment">// Círculo</span>
+      <span class="keyword">class</span> <span class="variable">Circulo</span> <span class="keyword">extends</span>
+      <span class="variable">Forma</span> { <span class="keyword">private</span> <span class="variable">$radio</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$color</span>, <span class="variable">$radio</span>) { <span
+        class="keyword">parent</span>::<span class="variable">__construct</span>(<span class="variable">$color</span>); <span class="variable">$this</span>-&gt;<span class="variable">radio</span>
+      = <span class="variable">$radio</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">calcularArea</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> <span class="keyword">pi</span>() *
+      <span class="keyword">pow</span>(<span class="variable">$this</span>-&gt;<span class="variable">radio</span>,
+      2); }
+
+      <span class="keyword">public function</span> <span class="variable">calcularPerimetro</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> 2 * <span class="keyword">pi</span>() *
+      <span class="variable">$this</span>-&gt;<span class="variable">radio</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">dibujar</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span>
+      <span class="string">"⭕ Dibujando círculo "</span> . <span class="variable">$this</span>-&gt;<span class="variable">color</span>
+      . <span class="string">" con radio "</span> . <span class="variable">$this</span>-&gt;<span class="variable">radio</span>; } }
+
+      <span class="comment">// Rectángulo</span>
+      <span class="keyword">class</span> <span class="variable">Rectangulo</span>
+      <span class="keyword">extends</span> <span class="variable">Forma</span> { <span class="keyword">private</span>
+      <span class="variable">$ancho</span>, <span class="variable">$alto</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$color</span>, <span class="variable">$ancho</span>, <span
+        class="variable">$alto</span>) {
+      <span class="keyword">parent</span>::<span class="variable">__construct</span>(<span class="variable">$color</span>); <span class="variable">$this</span>-&gt;<span class="variable">ancho</span>
+      =
+      <span class="variable">$ancho</span>; <span class="variable">$this</span>-&gt;<span class="variable">alto</span>
+      = <span class="variable">$alto</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">calcularArea</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span>
+      <span class="variable">$this</span>-&gt;<span class="variable">ancho</span> *
+      <span class="variable">$this</span>-&gt;<span class="variable">alto</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">calcularPerimetro</span>():
+      <span class="keyword">float</span> { <span class="keyword">return</span> 2 * (<span class="variable">$this</span>-&gt;<span class="variable">ancho</span> + <span
+        class="variable">$this</span>-&gt;<span class="variable">alto</span>); }
+
+      <span class="keyword">public function</span> <span class="variable">dibujar</span>():
+      <span class="keyword">string</span> { <span class="keyword">return</span>
+      <span class="string">"🟦 Dibujando rectángulo "</span> . <span class="variable">$this</span>-&gt;<span class="variable">color</span>
+      . <span class="string">" de "</span> . <span class="variable">$this</span>-&gt;<span class="variable">ancho</span>
+      . <span class="string">"x"</span> . <span class="variable">$this</span>-&gt;<span class="variable">alto</span>;
+      } }
+
+      <span class="comment">// Gestor de formas</span>
+      <span class="keyword">class</span> <span class="variable">GestorFormas</span> {
+      <span class="keyword">private</span> <span class="variable">$formas</span> = [];
+
+      <span class="keyword">public function</span> <span class="variable">agregarForma</span>(<span class="variable">Forma</span>
+      <span class="variable">$forma</span>) { <span class="variable">$this</span>-&gt;<span class="variable">formas</span>[] = <span class="variable">$forma</span>; }
+
+      <span class="keyword">public function</span> <span class="variable">dibujarTodas</span>() {
+      <span class="keyword">echo</span> <span class="string">"🎨 Dibujando todas las formas:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="variable">$this</span>-&gt;<span class="variable">formas</span>
+      <span class="keyword">as</span> <span class="variable">$index</span> =&gt; <span class="variable">$forma</span>)
+      { <span class="keyword">echo</span> (<span class="variable">$index</span> + 1) .
+      <span class="string">". "</span> . <span class="variable">$forma</span>-&gt;<span class="variable">dibujar</span>() . <span class="string">"\n"</span>; <span class="keyword">echo</span> <span
+        class="string">" "</span> .
+      <span class="variable">$forma</span>-&gt;<span class="variable">obtenerInfo</span>() .
+      <span class="string">"\n"</span>; } }
+
+      <span class="keyword">public function</span> <span class="variable">calcularAreaTotal</span>():
+      <span class="keyword">float</span> { <span class="variable">$areaTotal</span> = 0;
+      <span class="keyword">foreach</span> (<span class="variable">$this</span>-&gt;<span class="variable">formas</span>
+      <span class="keyword">as</span> <span class="variable">$forma</span>) {
+      <span class="variable">$areaTotal</span> += <span class="variable">$forma</span>-&gt;<span class="variable">calcularArea</span>(); } <span class="keyword">return</span> <span
+        class="variable">$areaTotal</span>; } }
+
+      <span class="comment">// Ejemplo de uso</span>
+      <span class="variable">$gestor</span> = <span class="keyword">new</span>
+      <span class="variable">GestorFormas</span>(); <span class="variable">$gestor</span>-&gt;<span class="variable">agregarForma</span>(<span class="keyword">new</span> <span
+        class="variable">Circulo</span>(<span class="string">"rojo"</span>,
+      5)); <span class="variable">$gestor</span>-&gt;<span class="variable">agregarForma</span>(<span class="keyword">new</span>
+      <span class="variable">Rectangulo</span>(<span class="string">"azul"</span>, 10, 6));
+
+      <span class="variable">$gestor</span>-&gt;<span class="variable">dibujarTodas</span>();
+      <span class="keyword">echo</span> <span class="string">"\n📐 Área total: "</span> .
+      <span class="keyword">number_format</span>(<span class="variable">$gestor</span>-&gt;<span class="variable">calcularAreaTotal</span>(), 2) . <span class="string">"\n"</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="exercise-box">
+      <h4>🏃‍♂️ Ejercicio práctico</h4>
+      <p><strong>Crea un sistema de notificaciones polimórfico:</strong></p>
+      <ol>
+        <li>
+          <strong>Interfaz Notificacion:</strong>
+          <ul>
+            <li>enviar($destinatario, $mensaje, $asunto)</li>
+            <li>obtenerCosto(): float</li>
+            <li>obtenerTipo(): string</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Implementaciones:</strong>
+          <ul>
+            <li><strong>Email:</strong> Costo $0.00, requiere validar email</li>
+            <li><strong>SMS:</strong> Costo $0.05, limitar mensaje a 160 caracteres</li>
+            <li><strong>WhatsApp:</strong> Costo $0.02, requiere número con formato</li>
+          </ul>
+        </li>
+        <li><strong>Crear un GestorNotificaciones</strong> que pueda enviar por todos los canales</li>
+        <li><strong>Probar con diferentes tipos de mensajes</strong></li>
+      </ol>
+
+      <button class="solution-button" onclick="toggleSolution(&#39;polimorfismo-exercise&#39;)">Ver solución sugerida</button>
+      <div id="polimorfismo-exercise" style="display: block;">
+        <div class="code-block">
+          <span class="keyword">&lt;?php</span>
+          <span class="keyword">interface</span> <span class="variable">Notificacion</span> {
+          <span class="keyword">public function</span> <span class="variable">enviar</span>(<span class="variable">$destinatario</span>, <span class="variable">$mensaje</span>, <span
+            class="variable">$asunto</span> = ''):
+          <span class="keyword">bool</span>; <span class="keyword">public function</span>
+          <span class="variable">obtenerCosto</span>(): <span class="keyword">float</span>;
+          <span class="keyword">public function</span> <span class="variable">obtenerTipo</span>():
+          <span class="keyword">string</span>; }
+
+          <span class="keyword">class</span> <span class="variable">NotificacionEmail</span>
+          <span class="keyword">implements</span> <span class="variable">Notificacion</span> {
+          <span class="keyword">public function</span> <span class="variable">enviar</span>(<span class="variable">$destinatario</span>, <span class="variable">$mensaje</span>, <span
+            class="variable">$asunto</span> = ''):
+          <span class="keyword">bool</span> { <span class="keyword">if</span> (!<span class="keyword">filter_var</span>(<span class="variable">$destinatario</span>, FILTER_VALIDATE_EMAIL)) { <span
+            class="keyword">echo</span>
+          <span class="string">"❌ Email inválido: "</span> . <span class="variable">$destinatario</span> .
+          <span class="string">"\n"</span>; <span class="keyword">return</span> <span class="keyword">false</span>; }
+          <span class="keyword">echo</span> <span class="string">"📧 Email enviado a "</span> .
+          <span class="variable">$destinatario</span> . <span class="string">"\n"</span>;
+          <span class="keyword">echo</span> <span class="string">" Asunto: "</span> .
+          <span class="variable">$asunto</span> . <span class="string">"\n"</span>;
+          <span class="keyword">return</span> <span class="keyword">true</span>; }
+
+          <span class="keyword">public function</span> <span class="variable">obtenerCosto</span>():
+          <span class="keyword">float</span> { <span class="keyword">return</span> 0.00; }
+          <span class="keyword">public function</span> <span class="variable">obtenerTipo</span>():
+          <span class="keyword">string</span> { <span class="keyword">return</span>
+          <span class="string">"Email"</span>; } }
+
+          <span class="keyword">class</span> <span class="variable">NotificacionSMS</span>
+          <span class="keyword">implements</span> <span class="variable">Notificacion</span> {
+          <span class="keyword">public function</span> <span class="variable">enviar</span>(<span class="variable">$destinatario</span>, <span class="variable">$mensaje</span>, <span
+            class="variable">$asunto</span> = ''):
+          <span class="keyword">bool</span> { <span class="variable">$mensajeCorto</span> =
+          <span class="keyword">substr</span>(<span class="variable">$mensaje</span>, 0, 160);
+          <span class="keyword">echo</span> <span class="string">"📱 SMS enviado a "</span> .
+          <span class="variable">$destinatario</span> . <span class="string">"\n"</span>;
+          <span class="keyword">echo</span> <span class="string">" Mensaje: "</span> .
+          <span class="variable">$mensajeCorto</span> . <span class="string">"\n"</span>;
+          <span class="keyword">return</span> <span class="keyword">true</span>; }
+
+          <span class="keyword">public function</span> <span class="variable">obtenerCosto</span>():
+          <span class="keyword">float</span> { <span class="keyword">return</span> 0.05; }
+          <span class="keyword">public function</span> <span class="variable">obtenerTipo</span>():
+          <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">"SMS"</span>;
+          } }
+          <span class="keyword">?&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <h4>✨ Ventajas del polimorfismo</h4>
+      <ul>
+        <li><strong>Flexibilidad:</strong> Agregar nuevas implementaciones sin cambiar código existente</li>
+        <li><strong>Mantenibilidad:</strong> Cada clase maneja su propia lógica específica</li>
+        <li><strong>Reutilización:</strong> El mismo código cliente funciona con diferentes implementaciones</li>
+        <li><strong>Escalabilidad:</strong> Fácil expansión del sistema con nuevas funcionalidades</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter" id="estaticos">
+    <h2>⚡ 6. Métodos y Propiedades Estáticas</h2>
+
+    <h3>¿Qué son los elementos estáticos?</h3>
+    <p>
+      Los <strong>métodos y propiedades estáticas</strong> pertenecen a la clase en sí misma, no a una instancia
+      específica. Se pueden acceder sin crear un objeto de la clase, usando el operador <code>::</code>.
+    </p>
+
+    <div class="tip-box">
+      <h4>🔑 Características de los elementos estáticos</h4>
+      <ul>
+        <li><strong>Pertenecen a la clase:</strong> No a una instancia específica</li>
+        <li><strong>Se comparten:</strong> Todos los objetos comparten el mismo valor</li>
+        <li><strong>Acceso directo:</strong> No necesitas crear un objeto para usarlos</li>
+        <li><strong>Memoria eficiente:</strong> Solo existe una copia en memoria</li>
+      </ul>
+    </div>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>Propiedades/Métodos de Instancia</th>
+          <th>Propiedades/Métodos Estáticos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pertenece a</strong></td>
+          <td>Objeto específico</td>
+          <td>La clase completa</td>
+        </tr>
+        <tr>
+          <td><strong>Acceso</strong></td>
+          <td>$objeto-&gt;propiedad</td>
+          <td>Clase::$propiedad</td>
+        </tr>
+        <tr>
+          <td><strong>Creación de objeto</strong></td>
+          <td>Requerida</td>
+          <td>No requerida</td>
+        </tr>
+        <tr>
+          <td><strong>Uso de $this</strong></td>
+          <td>Permitido</td>
+          <td>No permitido</td>
+        </tr>
+        <tr>
+          <td><strong>Memoria</strong></td>
+          <td>Por cada objeto</td>
+          <td>Una sola copia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Sintaxis y uso básico</h3>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">Contador</span> {
+      <span class="comment">// Propiedad estática - compartida por todas las instancias</span>
+      <span class="keyword">public static</span> <span class="variable">$conteoTotal</span> = 0;
+
+      <span class="comment">// Propiedad de instancia - única para cada objeto</span>
+      <span class="keyword">public</span> <span class="variable">$conteoIndividual</span> = 0;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>() {
+      <span class="comment">// Incrementar el contador estático</span>
+      <span class="keyword">self</span>::<span class="variable">$conteoTotal</span>++;
+      <span class="keyword">echo</span> <span class="string">"Nuevo contador creado. Total: "</span> .
+      <span class="keyword">self</span>::<span class="variable">$conteoTotal</span> .
+      <span class="string">"\n"</span>; }
+
+      <span class="comment">// Método estático</span>
+      <span class="keyword">public static function</span> <span class="variable">obtenerConteoTotal</span>() {
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$conteoTotal</span>; }
+
+      <span class="comment">// Método estático para resetear</span>
+      <span class="keyword">public static function</span> <span class="variable">resetearConteo</span>() {
+      <span class="keyword">self</span>::<span class="variable">$conteoTotal</span> = 0;
+      <span class="keyword">echo</span> <span class="string">"Conteo total reseteado\n"</span>; }
+
+      <span class="comment">// Método de instancia</span>
+      <span class="keyword">public function</span> <span class="variable">incrementarIndividual</span>() {
+      <span class="variable">$this</span>-&gt;<span class="variable">conteoIndividual</span>++;
+      <span class="keyword">echo</span> <span class="string">"Conteo individual: "</span> .
+      <span class="variable">$this</span>-&gt;<span class="variable">conteoIndividual</span> .
+      <span class="string">"\n"</span>; } }
+
+      <span class="comment">// Usar elementos estáticos sin crear objetos</span>
+      <span class="keyword">echo</span> <span class="string">"Conteo inicial: "</span> .
+      <span class="variable">Contador</span>::<span class="variable">obtenerConteoTotal</span>() .
+      <span class="string">"\n"</span>;
+
+      <span class="comment">// Crear objetos</span>
+      <span class="variable">$contador1</span> = <span class="keyword">new</span>
+      <span class="variable">Contador</span>(); <span class="variable">$contador2</span> =
+      <span class="keyword">new</span> <span class="variable">Contador</span>();
+      <span class="variable">$contador3</span> = <span class="keyword">new</span>
+      <span class="variable">Contador</span>();
+
+      <span class="comment">// Acceder a propiedad estática directamente</span>
+      <span class="keyword">echo</span> <span class="string">"Conteo desde propiedad: "</span> .
+      <span class="variable">Contador</span>::<span class="variable">$conteoTotal</span> .
+      <span class="string">"\n"</span>;
+
+      <span class="comment">// Incrementar contadores individuales</span>
+      <span class="variable">$contador1</span>-&gt;<span class="variable">incrementarIndividual</span>();
+      <span class="variable">$contador1</span>-&gt;<span class="variable">incrementarIndividual</span>();
+      <span class="variable">$contador2</span>-&gt;<span class="variable">incrementarIndividual</span>();
+
+      <span class="comment">// Resetear conteo estático</span>
+      <span class="variable">Contador</span>::<span class="variable">resetearConteo</span>();
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      Salida esperada: <br>
+      Conteo inicial: 0  <br>
+      Nuevo contador creado.  <br>
+      Total: 1  <br>
+      Nuevo contador creado.  <br>
+      Total: 2  <br>
+      Nuevo contador creado.  <br>
+      Total: 3  <br>
+      Conteo desde propiedad: 3  <br>
+      Conteo individual: 1  <br>
+      Conteo individual: 2  <br>
+      Conteo individual:1  <br>
+      Conteo total reseteado <br>
+    </div>
+
+    <h3>Diferencias entre self::, static:: y parent::</h3>
+    <p>PHP ofrece tres palabras clave para acceder a elementos estáticos:</p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">ClasePadre</span> {
+      <span class="keyword">protected static</span> <span class="variable">$nombre</span> =
+      <span class="string">"Clase Padre"</span>;
+
+      <span class="keyword">public static function</span> <span class="variable">obtenerNombre</span>() {
+      <span class="keyword">return</span> <span class="keyword">static</span>::<span class="variable">$nombre</span>;
+      <span class="comment">// Late Static Binding</span>
+      }
+
+      <span class="keyword">public static function</span> <span class="variable">obtenerNombreSelf</span>() {
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$nombre</span>;
+      <span class="comment">// Early Static Binding</span>
+      }
+
+      <span class="keyword">public static function</span> <span class="variable">quienLlama</span>() {
+      <span class="keyword">echo</span> <span class="string">"Llamado desde: "</span> .
+      <span class="keyword">static</span>::<span class="variable">obtenerNombre</span>() .
+      <span class="string">"\n"</span>; } }
+
+      <span class="keyword">class</span> <span class="variable">ClaseHija</span> <span class="keyword">extends</span>
+      <span class="variable">ClasePadre</span> { <span class="keyword">protected static</span>
+      <span class="variable">$nombre</span> = <span class="string">"Clase Hija"</span>;
+
+      <span class="keyword">public static function</span> <span class="variable">probarAcceso</span>() {
+      <span class="keyword">echo</span> <span class="string">"self::obtenerNombreSelf(): "</span> .
+      <span class="keyword">self</span>::<span class="variable">obtenerNombreSelf</span>() .
+      <span class="string">"\n"</span>; <span class="keyword">echo</span>
+      <span class="string">"static::obtenerNombre(): "</span> . <span class="keyword">static</span>::<span class="variable">obtenerNombre</span>() . <span class="string">"\n"</span>; <span
+        class="keyword">echo</span>
+      <span class="string">"parent::obtenerNombreSelf(): "</span> . <span class="keyword">parent</span>::<span class="variable">obtenerNombreSelf</span>() . <span class="string">"\n"</span>; } }
+
+      <span class="comment">// Demostrar las diferencias</span>
+      <span class="keyword">echo</span> <span class="string">"=== DESDE CLASE PADRE ===\n"</span>;
+      <span class="variable">ClasePadre</span>::<span class="variable">quienLlama</span>();
+
+      <span class="keyword">echo</span> <span class="string">"\n=== DESDE CLASE HIJA ===\n"</span>;
+      <span class="variable">ClaseHija</span>::<span class="variable">quienLlama</span>();
+
+      <span class="keyword">echo</span> <span class="string">"\n=== PROBANDO ACCESO ===\n"</span>;
+      <span class="variable">ClaseHija</span>::<span class="variable">probarAcceso</span>();
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      Salida esperada: <br>
+      === DESDE CLASE PADRE === <br>
+      Llamado desde: Clase Padre <br>
+
+      === DESDE CLASE HIJA === <br>
+      Llamado desde: Clase Hija <br>
+ 
+      === PROBANDO ACCESO === <br>
+      self::obtenerNombreSelf(): Clase Padre <br>
+      static::obtenerNombre(): Clase Hija <br>
+      parent::obtenerNombreSelf(): Clase Padre <br>
+    </div>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Palabra Clave</th>
+          <th>Comportamiento</th>
+          <th>Cuándo Usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>self::</strong></td>
+          <td>Siempre se refiere a la clase donde está escrito</td>
+          <td>Para acceso fijo a la clase actual</td>
+        </tr>
+        <tr>
+          <td><strong>static::</strong></td>
+          <td>Se refiere a la clase que llamó el método</td>
+          <td>Para polimorfismo estático (Late Static Binding)</td>
+        </tr>
+        <tr>
+          <td><strong>parent::</strong></td>
+          <td>Se refiere específicamente a la clase padre</td>
+          <td>Para llamar métodos del padre en herencia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Casos de uso prácticos</h3>
+
+    <h4>1. Clase de utilidades</h4>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">Utilidades</span> {
+      <span class="comment">// Constantes de la clase</span>
+      <span class="keyword">const</span> <span class="variable">VERSION</span> = <span class="string">"1.0.0"</span>;
+      <span class="keyword">const</span> <span class="variable">AUTOR</span> =
+      <span class="string">"Equipo Desarrollo"</span>;
+
+      <span class="comment">// Formatear dinero</span>
+      <span class="keyword">public static function</span> <span class="variable">formatearDinero</span>(<span class="variable">$cantidad</span>, <span class="variable">$moneda</span> = <span
+        class="string">'USD'</span>) {
+      <span class="variable">$simbolos</span> = [ <span class="string">'USD'</span> =&gt;
+      <span class="string">'$'</span>, <span class="string">'EUR'</span> =&gt; <span class="string">'€'</span>,
+      <span class="string">'PEN'</span> =&gt; <span class="string">'S/'</span>
+      ];
+
+      <span class="variable">$simbolo</span> = <span class="variable">$simbolos</span>[<span class="variable">$moneda</span>] ?? <span class="string">'$'</span>; <span class="keyword">return</span>
+      <span class="variable">$simbolo</span> . <span class="keyword">number_format</span>(<span class="variable">$cantidad</span>, 2); }
+
+      <span class="comment">// Generar slug para URLs</span>
+      <span class="keyword">public static function</span> <span class="variable">generarSlug</span>(<span class="variable">$texto</span>) {
+      <span class="variable">$texto</span> = <span class="keyword">strtolower</span>(<span class="variable">$texto</span>);
+      <span class="variable">$texto</span> = <span class="keyword">preg_replace</span>(<span class="string">'/[^a-z0-9\s-]/'</span>, <span class="string">''</span>, <span
+        class="variable">$texto</span>);
+      <span class="variable">$texto</span> = <span class="keyword">preg_replace</span>(<span class="string">'/[\s-]+'</span>, <span class="string">'-'</span>, <span class="variable">$texto</span>);
+      <span class="keyword">return</span> <span class="keyword">trim</span>(<span class="variable">$texto</span>, <span class="string">'-'</span>);
+      }
+
+      <span class="comment">// Validar email</span>
+      <span class="keyword">public static function</span> <span class="variable">validarEmail</span>(<span class="variable">$email</span>): <span class="keyword">bool</span> {
+      <span class="keyword">return</span> <span class="keyword">filter_var</span>(<span class="variable">$email</span>, FILTER_VALIDATE_EMAIL) !== <span class="keyword">false</span>;
+      }
+
+      <span class="comment">// Calcular distancia entre dos puntos</span>
+      <span class="keyword">public static function</span> <span class="variable">calcularDistancia</span>(<span class="variable">$lat1</span>, <span class="variable">$lon1</span>, <span
+        class="variable">$lat2</span>, <span class="variable">$lon2</span>): <span class="keyword">float</span> {
+      <span class="variable">$radioTierra</span> = 6371; <span class="comment">// Radio de la Tierra en km</span>
+      <span class="variable">$dlat</span> = <span class="keyword">deg2rad</span>(<span class="variable">$lat2</span> - <span class="variable">$lat1</span>);
+      <span class="variable">$dlon</span> = <span class="keyword">deg2rad</span>(<span class="variable">$lon2</span> - <span class="variable">$lon1</span>);
+
+      <span class="variable">$a</span> = <span class="keyword">sin</span>(<span class="variable">$dlat</span>/2) * <span class="keyword">sin</span>(<span class="variable">$dlat</span>/2) +
+      <span class="keyword">cos</span>(<span class="keyword">deg2rad</span>(<span class="variable">$lat1</span>)) * <span class="keyword">cos</span>(<span class="keyword">deg2rad</span>(<span
+        class="variable">$lat2</span>)) *
+      <span class="keyword">sin</span>(<span class="variable">$dlon</span>/2) * <span class="keyword">sin</span>(<span class="variable">$dlon</span>/2);
+
+      <span class="variable">$c</span> = 2 * <span class="keyword">atan2</span>(<span class="keyword">sqrt</span>(<span class="variable">$a</span>), <span class="keyword">sqrt</span>(1-<span
+        class="variable">$a</span>));
+      <span class="keyword">return</span> <span class="variable">$radioTierra</span> * <span class="variable">$c</span>;
+      }
+
+      <span class="comment">// Generar contraseña aleatoria</span>
+      <span class="keyword">public static function</span> <span class="variable">generarPassword</span>(<span class="variable">$longitud</span> = 12): <span class="keyword">string</span> {
+      <span class="variable">$caracteres</span> = <span class="string">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&amp;*'</span>;
+      <span class="variable">$password</span> = <span class="string">''</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="variable">$longitud</span>; <span class="variable">$i</span>++) {
+      <span class="variable">$password</span> .= <span class="variable">$caracteres</span>[<span class="keyword">rand</span>(0, <span class="keyword">strlen</span>(<span
+        class="variable">$caracteres</span>) - 1)];
+      }
+
+      <span class="keyword">return</span> <span class="variable">$password</span>;
+      }
+
+      <span class="comment">// Obtener información de la clase</span>
+      <span class="keyword">public static function</span> <span class="variable">obtenerInfo</span>(): <span class="keyword">string</span> {
+      <span class="keyword">return</span> <span class="string">"Utilidades v"</span> . <span class="keyword">self</span>::<span class="variable">VERSION</span> . <span class="string">" - Creado por
+        "</span> . <span class="keyword">self</span>::<span class="variable">AUTOR</span>;
+      }
+      }
+
+      <span class="comment">// Ejemplos de uso</span>
+      <span class="keyword">echo</span> <span class="variable">Utilidades</span>::<span class="variable">obtenerInfo</span>() . <span class="string">"\n\n"</span>;
+
+      <span class="comment">// Formatear diferentes monedas</span>
+      <span class="keyword">echo</span> <span class="string">"Precios:\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"USD: "</span> . <span class="variable">Utilidades</span>::<span class="variable">formatearDinero</span>(1234.56) . <span
+        class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"EUR: "</span> . <span class="variable">Utilidades</span>::<span class="variable">formatearDinero</span>(1234.56, <span
+        class="string">'EUR'</span>) . <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"PEN: "</span> . <span class="variable">Utilidades</span>::<span class="variable">formatearDinero</span>(1234.56, <span
+        class="string">'PEN'</span>) . <span class="string">"\n\n"</span>;
+
+      <span class="comment">// Generar slugs</span>
+      <span class="variable">$titulo</span> = <span class="string">"¡Aprende PHP Orientado a Objetos!"</span>;
+      <span class="keyword">echo</span> <span class="string">"Título: "</span> . <span class="variable">$titulo</span> . <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"Slug: "</span> . <span class="variable">Utilidades</span>::<span class="variable">generarSlug</span>(<span
+        class="variable">$titulo</span>) . <span class="string">"\n\n"</span>;
+
+      <span class="comment">// Validar emails</span>
+      <span class="variable">$emails</span> = [<span class="string">'usuario@email.com'</span>, <span class="string">'email-invalido'</span>, <span class="string">'test@dominio.co'</span>];
+      <span class="keyword">foreach</span> (<span class="variable">$emails</span> <span class="keyword">as</span> <span class="variable">$email</span>) {
+      <span class="variable">$valido</span> = <span class="variable">Utilidades</span>::<span class="variable">validarEmail</span>(<span class="variable">$email</span>) ? <span class="string">'✅
+        Válido'</span> : <span class="string">'❌ Inválido'</span>;
+      <span class="keyword">echo</span> <span class="string">"Email: "</span> . <span class="variable">$email</span> . <span class="string">" - "</span> . <span class="variable">$valido</span> . <span
+        class="string">"\n"</span>;
+      }
+
+      <span class="comment">// Generar contraseña</span>
+      <span class="keyword">echo</span> <span class="string">"\nContraseña generada: "</span> . <span class="variable">Utilidades</span>::<span class="variable">generarPassword</span>(16) . <span
+        class="string">"\n"</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>2. Sistema de configuración</h4>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">Config</span> {
+      <span class="keyword">private static</span> <span class="variable">$configuraciones</span> = [];
+      <span class="keyword">private static</span> <span class="variable">$cargado</span> = <span class="keyword">false</span>;
+
+      <span class="comment">// Cargar configuraciones desde array</span>
+      <span class="keyword">public static function</span> <span class="variable">cargar</span>(<span class="variable">$config</span>) {
+      <span class="keyword">self</span>::<span class="variable">$configuraciones</span> = <span class="keyword">array_merge</span>(<span class="keyword">self</span>::<span
+        class="variable">$configuraciones</span>, <span class="variable">$config</span>);
+      <span class="keyword">self</span>::<span class="variable">$cargado</span> = <span class="keyword">true</span>;
+      <span class="keyword">echo</span> <span class="string">"✅ Configuraciones cargadas: "</span> . <span class="keyword">count</span>(<span class="variable">$config</span>) . <span class="string">"
+        elementos\n"</span>;
+      }
+
+      <span class="comment">// Obtener valor de configuración</span>
+      <span class="keyword">public static function</span> <span class="variable">get</span>(<span class="variable">$clave</span>, <span class="variable">$porDefecto</span> = <span
+        class="keyword">null</span>) {
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$configuraciones</span>[<span class="variable">$clave</span>] ?? <span
+        class="variable">$porDefecto</span>;
+      }
+
+      <span class="comment">// Establecer valor de configuración</span>
+      <span class="keyword">public static function</span> <span class="variable">set</span>(<span class="variable">$clave</span>, <span class="variable">$valor</span>) {
+      <span class="keyword">self</span>::<span class="variable">$configuraciones</span>[<span class="variable">$clave</span>] = <span class="variable">$valor</span>;
+      <span class="keyword">echo</span> <span class="string">"⚙️ Configuración actualizada: "</span> . <span class="variable">$clave</span> . <span class="string">" = "</span> . <span
+        class="variable">$valor</span> . <span class="string">"\n"</span>;
+      }
+
+      <span class="comment">// Verificar si existe una configuración</span>
+      <span class="keyword">public static function</span> <span class="variable">has</span>(<span class="variable">$clave</span>): <span class="keyword">bool</span> {
+      <span class="keyword">return</span> <span class="keyword">isset</span>(<span class="keyword">self</span>::<span class="variable">$configuraciones</span>[<span class="variable">$clave</span>]);
+      }
+
+      <span class="comment">// Obtener todas las configuraciones</span>
+      <span class="keyword">public static function</span> <span class="variable">getAll</span>(): <span class="keyword">array</span> {
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$configuraciones</span>;
+      }
+
+      <span class="comment">// Mostrar estado de configuraciones</span>
+      <span class="keyword">public static function</span> <span class="variable">mostrarEstado</span>() {
+      <span class="keyword">echo</span> <span class="string">"📋 Estado de configuraciones:\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Cargado: "</span> . (<span class="keyword">self</span>::<span class="variable">$cargado</span> ? <span class="string">'Sí'</span> : <span
+        class="string">'No'</span>) . <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Total configuraciones: "</span> . <span class="keyword">count</span>(<span class="keyword">self</span>::<span
+        class="variable">$configuraciones</span>) . <span class="string">"\n"</span>;
+
+      <span class="keyword">if</span> (!<span class="keyword">empty</span>(<span class="keyword">self</span>::<span class="variable">$configuraciones</span>)) {
+      <span class="keyword">echo</span> <span class="string">" Configuraciones disponibles:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="keyword">self</span>::<span class="variable">$configuraciones</span> <span class="keyword">as</span> <span class="variable">$clave</span> =&gt;
+      <span class="variable">$valor</span>) {
+      <span class="keyword">echo</span> <span class="string">" - "</span> . <span class="variable">$clave</span> . <span class="string">": "</span> . <span class="variable">$valor</span> . <span
+        class="string">"\n"</span>;
+      }
+      }
+      }
+      }
+
+      <span class="comment">// Ejemplo de uso del sistema de configuración</span>
+      <span class="variable">$configInicial</span> = [
+      <span class="string">'app_name'</span> =&gt; <span class="string">'Mi Aplicación PHP'</span>,
+      <span class="string">'version'</span> =&gt; <span class="string">'1.0.0'</span>,
+      <span class="string">'debug'</span> =&gt; <span class="keyword">true</span>,
+      <span class="string">'database_host'</span> =&gt; <span class="string">'localhost'</span>,
+      <span class="string">'database_port'</span> =&gt; 3306
+      ];
+
+      <span class="variable">Config</span>::<span class="variable">cargar</span>(<span class="variable">$configInicial</span>);
+
+      <span class="keyword">echo</span> <span class="string">"\nUsando configuraciones:\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"App: "</span> . <span class="variable">Config</span>::<span class="variable">get</span>(<span class="string">'app_name'</span>) . <span
+        class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"Debug: "</span> . (<span class="variable">Config</span>::<span class="variable">get</span>(<span class="string">'debug'</span>) ? <span
+        class="string">'Activado'</span> : <span class="string">'Desactivado'</span>) . <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"Timeout: "</span> . <span class="variable">Config</span>::<span class="variable">get</span>(<span class="string">'timeout'</span>, 30) .
+      <span class="string">" segundos\n"</span>;
+
+      <span class="variable">Config</span>::<span class="variable">set</span>(<span class="string">'ambiente'</span>, <span class="string">'desarrollo'</span>);
+      <span class="variable">Config</span>::<span class="variable">mostrarEstado</span>();
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>3. Sistema de cache simple</h4>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">CacheSimple</span> {
+      <span class="keyword">private static</span> <span class="variable">$cache</span> = [];
+      <span class="keyword">private static</span> <span class="variable">$estadisticas</span> = [
+      <span class="string">'hits'</span> =&gt; 0,
+      <span class="string">'misses'</span> =&gt; 0,
+      <span class="string">'sets'</span> =&gt; 0
+      ];
+
+      <span class="comment">// Guardar en cache</span>
+      <span class="keyword">public static function</span> <span class="variable">set</span>(<span class="variable">$clave</span>, <span class="variable">$valor</span>, <span
+        class="variable">$ttl</span> = 3600) {
+      <span class="keyword">self</span>::<span class="variable">$cache</span>[<span class="variable">$clave</span>] = [
+      <span class="string">'valor'</span> =&gt; <span class="variable">$valor</span>,
+      <span class="string">'expira'</span> =&gt; <span class="keyword">time</span>() + <span class="variable">$ttl</span>
+      ];
+      <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'sets'</span>]++;
+      <span class="keyword">echo</span> <span class="string">"💾 Guardado en cache: "</span> . <span class="variable">$clave</span> . <span class="string">" (TTL: "</span> . <span
+        class="variable">$ttl</span> . <span class="string">"s)\n"</span>;
+      }
+
+      <span class="comment">// Obtener del cache</span>
+      <span class="keyword">public static function</span> <span class="variable">get</span>(<span class="variable">$clave</span>) {
+      <span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="keyword">self</span>::<span class="variable">$cache</span>[<span class="variable">$clave</span>])) {
+      <span class="variable">$item</span> = <span class="keyword">self</span>::<span class="variable">$cache</span>[<span class="variable">$clave</span>];
+
+      <span class="keyword">if</span> (<span class="keyword">time</span>() &lt; <span class="variable">$item</span>[<span class="string">'expira'</span>]) {
+      <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'hits'</span>]++;
+      <span class="keyword">echo</span> <span class="string">"🎯 Cache HIT: "</span> . <span class="variable">$clave</span> . <span class="string">"\n"</span>;
+      <span class="keyword">return</span> <span class="variable">$item</span>[<span class="string">'valor'</span>];
+      } <span class="keyword">else</span> {
+      <span class="comment">// Item expirado</span>
+      <span class="keyword">unset</span>(<span class="keyword">self</span>::<span class="variable">$cache</span>[<span class="variable">$clave</span>]);
+      <span class="keyword">echo</span> <span class="string">"⏰ Cache EXPIRADO: "</span> . <span class="variable">$clave</span> . <span class="string">"\n"</span>;
+      }
+      }
+
+      <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'misses'</span>]++;
+      <span class="keyword">echo</span> <span class="string">"❌ Cache MISS: "</span> . <span class="variable">$clave</span> . <span class="string">"\n"</span>;
+      <span class="keyword">return</span> <span class="keyword">null</span>;
+      }
+
+      <span class="comment">// Verificar si existe en cache</span>
+      <span class="keyword">public static function</span> <span class="variable">has</span>(<span class="variable">$clave</span>): <span class="keyword">bool</span> {
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">get</span>(<span class="variable">$clave</span>) !== <span class="keyword">null</span>;
+      }
+
+      <span class="comment">// Limpiar cache</span>
+      <span class="keyword">public static function</span> <span class="variable">flush</span>() {
+      <span class="variable">$count</span> = <span class="keyword">count</span>(<span class="keyword">self</span>::<span class="variable">$cache</span>);
+      <span class="keyword">self</span>::<span class="variable">$cache</span> = [];
+      <span class="keyword">echo</span> <span class="string">"🗑️ Cache limpiado: "</span> . <span class="variable">$count</span> . <span class="string">" elementos eliminados\n"</span>;
+      }
+
+      <span class="comment">// Mostrar estadísticas</span>
+      <span class="keyword">public static function</span> <span class="variable">mostrarEstadisticas</span>() {
+      <span class="variable">$total</span> = <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'hits'</span>] + <span
+        class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'misses'</span>];
+      <span class="variable">$hitRate</span> = <span class="variable">$total</span> &gt; 0 ? <span class="keyword">round</span>((<span class="keyword">self</span>::<span
+        class="variable">$estadisticas</span>[<span class="string">'hits'</span>] / <span class="variable">$total</span>) * 100, 2) : 0;
+
+      <span class="keyword">echo</span> <span class="string">"📊 Estadísticas del Cache:\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Items en cache: "</span> . <span class="keyword">count</span>(<span class="keyword">self</span>::<span class="variable">$cache</span>) .
+      <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Hits: "</span> . <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'hits'</span>] .
+      <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Misses: "</span> . <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'misses'</span>] .
+      <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Sets: "</span> . <span class="keyword">self</span>::<span class="variable">$estadisticas</span>[<span class="string">'sets'</span>] .
+      <span class="string">"\n"</span>;
+      <span class="keyword">echo</span> <span class="string">" Hit Rate: "</span> . <span class="variable">$hitRate</span> . <span class="string">"%\n"</span>;
+      }
+      }
+
+      <span class="comment">// Simular operaciones de cache</span>
+      <span class="keyword">echo</span> <span class="string">"=== DEMO SISTEMA DE CACHE ===\n"</span>;
+
+      <span class="comment">// Guardar datos en cache</span>
+      <span class="variable">CacheSimple</span>::<span class="variable">set</span>(<span class="string">'usuario_123'</span>, [<span class="string">'nombre'</span> =&gt; <span
+        class="string">'Juan'</span>, <span class="string">'email'</span> =&gt; <span class="string">'juan@email.com'</span>], 60);
+      <span class="variable">CacheSimple</span>::<span class="variable">set</span>(<span class="string">'config_app'</span>, <span class="string">'mi_configuracion'</span>, 300);
+
+      <span class="comment">// Intentar recuperar datos</span>
+      <span class="keyword">echo</span> <span class="string">"\nRecuperando datos:\n"</span>;
+      <span class="variable">$usuario</span> = <span class="variable">CacheSimple</span>::<span class="variable">get</span>(<span class="string">'usuario_123'</span>);
+      <span class="variable">$config</span> = <span class="variable">CacheSimple</span>::<span class="variable">get</span>(<span class="string">'config_app'</span>);
+      <span class="variable">$noExiste</span> = <span class="variable">CacheSimple</span>::<span class="variable">get</span>(<span class="string">'no_existe'</span>);
+
+      <span class="comment">// Segundo intento (debería dar HIT)</span>
+      <span class="keyword">echo</span> <span class="string">"\nSegundo intento:\n"</span>;
+      <span class="variable">CacheSimple</span>::<span class="variable">get</span>(<span class="string">'usuario_123'</span>);
+
+      <span class="variable">CacheSimple</span>::<span class="variable">mostrarEstadisticas</span>();
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="exercise-box">
+      <h4>🏃‍♂️ Ejercicio práctico</h4>
+      <p><strong>Crea una clase DatabaseConnection con patrón Singleton:</strong></p>
+      <ol>
+        <li>
+          <strong>Propiedades estáticas:</strong>
+          <ul>
+            <li>$instance (para almacenar la única instancia)</li>
+            <li>$connectionCount (contador de conexiones creadas)</li>
+            <li>$queryCount (contador de consultas ejecutadas)</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Métodos estáticos:</strong>
+          <ul>
+            <li>getInstance() - Devolver la única instancia</li>
+            <li>getConnectionCount() - Obtener número de conexiones</li>
+            <li>resetStats() - Resetear estadísticas</li>
+          </ul>
+        </li>
+        <li><strong>Constructor privado</strong> para evitar instanciación directa</li>
+        <li><strong>Método query()</strong> que simule una consulta e incremente el contador</li>
+        <li><strong>Probar</strong> que solo se crea una instancia aunque se llame múltiples veces</li>
+      </ol>
+
+      <button class="solution-button" onclick="toggleSolution(&#39;estaticos-exercise&#39;)">
+        Ver solución sugerida
+      </button>
+      <div id="estaticos-exercise" style="display: none;">
+        <div class="code-block">
+          <span class="keyword">&lt;?php</span>
+          <span class="keyword">class</span> <span class="variable">DatabaseConnection</span> {
+          <span class="keyword">private static</span> <span class="variable">$instance</span> = <span class="keyword">null</span>;
+          <span class="keyword">private static</span> <span class="variable">$connectionCount</span> = 0;
+          <span class="keyword">private static</span> <span class="variable">$queryCount</span> = 0;
+
+          <span class="keyword">private</span> <span class="variable">$host</span>;
+          <span class="keyword">private</span> <span class="variable">$database</span>;
+
+          <span class="comment">// Constructor privado</span>
+          <span class="keyword">private function</span> <span class="variable">__construct</span>(<span class="variable">$host</span> = <span class="string">'localhost'</span>, <span
+            class="variable">$database</span> = <span class="string">'mi_db'</span>) {
+          <span class="variable">$this</span>-&gt;<span class="variable">host</span> = <span class="variable">$host</span>;
+          <span class="variable">$this</span>-&gt;<span class="variable">database</span> = <span class="variable">$database</span>;
+          <span class="keyword">self</span>::<span class="variable">$connectionCount</span>++;
+          <span class="keyword">echo</span> <span class="string">"🔌 Conexión a BD creada: "</span> . <span class="variable">$host</span> . <span class="string">"/</span> . <span
+            class="variable">$database</span> . <span class="string">"\n"</span>;
+          }
+
+          <span class="keyword">public static function</span> <span class="variable">getInstance</span>(<span class="variable">$host</span> = <span class="string">'localhost'</span>, <span
+            class="variable">$database</span> = <span class="string">'mi_db'</span>) {
+          <span class="keyword">if</span> (<span class="keyword">self</span>::<span class="variable">$instance</span> === <span class="keyword">null</span>) {
+          <span class="keyword">self</span>::<span class="variable">$instance</span> = <span class="keyword">new</span> <span class="keyword">self</span>(<span class="variable">$host</span>, <span
+            class="variable">$database</span>);
+          }
+          <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$instance</span>;
+          }
+
+          <span class="keyword">public function</span> <span class="variable">query</span>(<span class="variable">$sql</span>) {
+          <span class="keyword">self</span>::<span class="variable">$queryCount</span>++;
+          <span class="keyword">echo</span> <span class="string">"🔍 Ejecutando consulta "</span> . <span class="keyword">self</span>::<span class="variable">$queryCount</span> . <span
+            class="string">": "</span> . <span class="variable">$sql</span> . <span class="string">"\n"</span>;
+          <span class="keyword">return</span> <span class="string">"Resultado simulado"</span>;
+          }
+
+          <span class="keyword">public static function</span> <span class="variable">getConnectionCount</span>() {
+          <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$connectionCount</span>;
+          }
+
+          <span class="keyword">public static function</span> <span class="variable">getQueryCount</span>() {
+          <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$queryCount</span>;
+          }
+
+          <span class="keyword">public static function</span> <span class="variable">resetStats</span>() {
+          <span class="keyword">self</span>::<span class="variable">$queryCount</span> = 0;
+          <span class="keyword">echo</span> <span class="string">"📊 Estadísticas reseteadas\n"</span>;
+          }
+          }
+
+          <span class="comment">// Probar el singleton</span>
+          <span class="variable">$db1</span> = <span class="variable">DatabaseConnection</span>::<span class="variable">getInstance</span>();
+          <span class="variable">$db2</span> = <span class="variable">DatabaseConnection</span>::<span class="variable">getInstance</span>();
+
+          <span class="keyword">echo</span> <span class="string">"¿Son la misma instancia? "</span> . (<span class="variable">$db1</span> === <span class="variable">$db2</span> ? <span
+            class="string">'Sí'</span> : <span class="string">'No'</span>) . <span class="string">"\n"</span>;
+          <span class="keyword">echo</span> <span class="string">"Conexiones creadas: "</span> . <span class="variable">DatabaseConnection</span>::<span class="variable">getConnectionCount</span>() .
+          <span class="string">"\n"</span>;
+          <span class="keyword">?&gt;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <h4>✨ Resumen del capítulo - Métodos y Propiedades Estáticas</h4>
+    <ul>
+      <li><strong>Elementos estáticos:</strong> Pertenecen a la clase, no a instancias específicas</li>
+      <li><strong>Acceso:</strong> Clase::$propiedad o Clase::metodo()</li>
+      <li><strong>self::</strong> Se refiere a la clase donde está escrito</li>
+      <li><strong>static::</strong> Se refiere a la clase que llamó el método (Late Static Binding)</li>
+      <li><strong>parent::</strong> Se refiere a la clase padre</li>
+      <li><strong>Casos de uso:</strong> Utilidades, configuraciones, contadores, singletons, cache</li>
+      <li><strong>Ventajas:</strong> No requiere instanciación, memoria eficiente, estado compartido</li>
+      <li><strong>Desventajas:</strong> Difíciles de testear, acoplamiento fuerte, estado global</li>
+    </ul>
+  </div>
+
+
+  <div class="chapter" id="namespaces">
+    <h2>🗂️ 7. Namespaces y Autoloading</h2>
+
+    <h3>¿Qué son los Namespaces?</h3>
+    <p>
+      Los <strong>namespaces</strong> (espacios de nombres) son una forma de organizar y agrupar clases, interfaces,
+      funciones y constantes relacionadas, evitando conflictos de nombres y creando una estructura lógica en el código.
+    </p>
+
+    <div class="tip-box">
+      <h4>🌟 Ventajas de los Namespaces</h4>
+      <ul>
+        <li><strong>Evitar conflictos:</strong> Dos clases pueden tener el mismo nombre en diferentes namespaces</li>
+        <li><strong>Organización:</strong> Agrupar funcionalidad relacionada</li>
+        <li><strong>Autoloading:</strong> Facilita la carga automática de clases</li>
+        <li><strong>Legibilidad:</strong> Código más claro y estructurado</li>
+        <li><strong>Estándares:</strong> Compatibilidad con PSR-4 <span style="font-size: 14px;">(PSR-4 es una especificación de PHP que define cómo los espacios de nombres deben corresponderse con
+            estructuras de carpetas y archivos para permitir la carga automática de clases, eliminando la necesidad de incluir manualmente cada archivo. En esencia, PSR-4 establece un estándar para la
+            organización del código PHP, facilitando la creación de bibliotecas y frameworks modulares.&nbsp;</span></li>
+      </ul>
+    </div>
+
+    <div class="flowchart">
+      <h4>Estructura de Namespaces</h4>
+      <div class="flowchart-box">Proyecto</div>
+      <div class="flowchart-arrow">↓</div>
+      <div style="display: flex; justify-content: space-around; margin: 20px 0">
+        <div class="flowchart-box">App\Models<br><small>Usuario, Producto</small></div>
+        <div class="flowchart-box">App\Controllers<br><small>UserController</small></div>
+        <div class="flowchart-box">App\Utils<br><small>Validator, Cache</small></div>
+      </div>
+      <div style="text-align: center; margin-top: 20px; font-size: 14px; color: #7f8c8d">
+        Cada namespace agrupa clases con funcionalidad similar
+      </div>
+    </div>
+
+    <h3>Sintaxis básica de namespaces</h3>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Archivo: src/Models/Usuario.php</span>
+      <span class="keyword">namespace</span> <span class="variable">App\Models</span>;
+
+      <span class="keyword">class</span> <span class="variable">Usuario</span> {
+      <span class="keyword">private</span> <span class="variable">$nombre</span>;
+      <span class="keyword">private</span> <span class="variable">$email</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$nombre</span>, <span class="variable">$email</span>) {
+      <span class="variable">$this</span>-&gt;<span class="variable">nombre</span> = <span class="variable">$nombre</span>;
+      <span class="variable">$this</span>-&gt;<span class="variable">email</span> = <span class="variable">$email</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerNombre</span>(): <span class="keyword">string</span> {
+      <span class="keyword">return</span> <span class="variable">$this</span>-&gt;<span class="variable">nombre</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">obtenerEmail</span>(): <span class="keyword">string</span> {
+      <span class="keyword">return</span> <span class="variable">$this</span>-&gt;<span class="variable">email</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Archivo: src/Controllers/UserController.php</span>
+      <span class="keyword">namespace</span> <span class="variable">App\Controllers</span>;
+
+      <span class="comment">// Importar clases de otros namespaces</span>
+      <span class="keyword">use</span> <span class="variable">App\Models\Usuario</span>;
+      <span class="keyword">use</span> <span class="variable">App\Utils\Validator</span>;
+
+      <span class="keyword">class</span> <span class="variable">UserController</span> {
+      <span class="keyword">public function</span> <span class="variable">crearUsuario</span>(<span class="variable">$nombre</span>, <span class="variable">$email</span>) {
+      <span class="comment">// Validar datos usando clase del namespace Utils</span>
+      <span class="keyword">if</span> (!<span class="variable">Validator</span>::<span class="variable">validarEmail</span>(<span class="variable">$email</span>)) {
+      <span class="keyword">throw new</span> \InvalidArgumentException(<span class="string">'Email inválido'</span>);
+      }
+
+      <span class="comment">// Crear usuario usando clase del namespace Models</span>
+      <span class="variable">$usuario</span> = <span class="keyword">new</span> <span class="variable">Usuario</span>(<span class="variable">$nombre</span>, <span class="variable">$email</span>);
+      <span class="keyword">echo</span> <span class="string">"✅ Usuario creado: "</span> . <span class="variable">$usuario</span>-&gt;<span class="variable">obtenerNombre</span>() . <span
+        class="string">"\n"</span>;
+
+      <span class="keyword">return</span> <span class="variable">$usuario</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">mostrarUsuario</span>(<span class="variable">Usuario</span> <span class="variable">$usuario</span>) {
+      <span class="keyword">echo</span> <span class="string">"👤 Usuario: "</span> . <span class="variable">$usuario</span>-&gt;<span class="variable">obtenerNombre</span>() .
+      <span class="string">" &lt;"</span> . <span class="variable">$usuario</span>-&gt;<span class="variable">obtenerEmail</span>() . <span class="string">"&gt;\n"</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Archivo: src/Utils/Validator.php</span>
+      <span class="keyword">namespace</span> <span class="variable">App\Utils</span>;
+
+      <span class="keyword">class</span> <span class="variable">Validator</span> {
+      <span class="keyword">public static function</span> <span class="variable">validarEmail</span>(<span class="variable">$email</span>): <span class="keyword">bool</span> {
+      <span class="keyword">return</span> <span class="keyword">filter_var</span>(<span class="variable">$email</span>, FILTER_VALIDATE_EMAIL) !== <span class="keyword">false</span>;
+      }
+
+      <span class="keyword">public static function</span> <span class="variable">validarTexto</span>(<span class="variable">$texto</span>, <span class="variable">$minLength</span> = 1): <span
+        class="keyword">bool</span> {
+      <span class="keyword">return</span> <span class="keyword">is_string</span>(<span class="variable">$texto</span>) &amp;&amp; <span class="keyword">strlen</span>(<span
+        class="keyword">trim</span>(<span class="variable">$texto</span>)) &gt;= <span class="variable">$minLength</span>;
+      }
+
+      <span class="keyword">public static function</span> <span class="variable">validarNumero</span>(<span class="variable">$numero</span>, <span class="variable">$min</span> = <span
+        class="keyword">null</span>, <span class="variable">$max</span> = <span class="keyword">null</span>): <span class="keyword">bool</span> {
+      <span class="keyword">if</span> (!<span class="keyword">is_numeric</span>(<span class="variable">$numero</span>)) <span class="keyword">return</span> <span class="keyword">false</span>;
+      <span class="keyword">if</span> (<span class="variable">$min</span> !== <span class="keyword">null</span> &amp;&amp; <span class="variable">$numero</span> &lt; <span
+        class="variable">$min</span>) <span class="keyword">return</span> <span class="keyword">false</span>;
+      <span class="keyword">if</span> (<span class="variable">$max</span> !== <span class="keyword">null</span> &amp;&amp; <span class="variable">$numero</span> &gt; <span
+        class="variable">$max</span>) <span class="keyword">return</span> <span class="keyword">false</span>;
+      <span class="keyword">return</span> <span class="keyword">true</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Formas de usar namespaces</h3>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Método</th>
+          <th>Sintaxis</th>
+          <th>Ejemplo</th>
+          <th>Cuándo usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nombre completo</strong></td>
+          <td>\Namespace\Clase</td>
+          <td>new \App\Models\Usuario()</td>
+          <td>Uso ocasional de la clase</td>
+        </tr>
+        <tr>
+          <td><strong>Use simple</strong></td>
+          <td>use Namespace\Clase</td>
+          <td>use App\Models\Usuario</td>
+          <td>Uso frecuente de una clase</td>
+        </tr>
+        <tr>
+          <td><strong>Use con alias</strong></td>
+          <td>use Namespace\Clase as Alias</td>
+          <td>use App\Models\Usuario as User</td>
+          <td>Evitar conflictos de nombres</td>
+        </tr>
+        <tr>
+          <td><strong>Use múltiple</strong></td>
+          <td>use Namespace\{Clase1, Clase2}</td>
+          <td>use App\Models\{Usuario, Producto}</td>
+          <td>Importar varias clases del mismo namespace</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>PSR-4 Autoloading Standard</h3>
+    <p>PSR-4 es el estándar para el autoloading automático de clases basado en namespaces:</p>
+
+    <div class="tip-box">
+      <h4>🔑 Reglas de PSR-4</h4>
+      <ul>
+        <li><strong>Correspondencia:</strong> Namespace debe corresponder a la estructura de directorios</li>
+        <li><strong>Archivo por clase:</strong> Una clase por archivo</li>
+        <li><strong>Nombre de archivo:</strong> Debe coincidir con el nombre de la clase + .php</li>
+        <li><strong>Namespace raíz:</strong> Debe mapearse a un directorio base</li>
+      </ul>
+    </div>
+
+    <div class="file-tree">
+      proyecto/ <br>
+      ├── composer.json <br>
+      ├── index.php <br>
+      ├── vendor/ <br>
+      │&nbsp;&nbsp;&nbsp;&nbsp;└── autoload.php <br>
+      └── src/ <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Controllers/ <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── BaseController.php → App\Controllers\BaseController <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── UserController.php → App\Controllers\UserController <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Models/ <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── Usuario.php → App\Models\Usuario <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── Producto.php → App\Models\Producto <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Utils/ <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Validator.php → App\Utils\Validator <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Cache.php → App\Utils\Cache <br>
+    </div>
+
+    <h3>Configuración con Composer (no lo estamos usando en el curso)</h3>
+    <div class="code-block">
+      <span class="comment">// Archivo: composer.json</span>
+      {
+      <span class="string">"name"</span>: <span class="string">"mi-empresa/mi-proyecto"</span>,
+      <span class="string">"description"</span>: <span class="string">"Ejemplo de proyecto con namespaces"</span>,
+      <span class="string">"type"</span>: <span class="string">"project"</span>,
+      <span class="string">"autoload"</span>: {
+      <span class="string">"psr-4"</span>: {
+      <span class="string">"App\\"</span>: <span class="string">"src/"</span>
+      }
+      },
+      <span class="string">"require"</span>: {
+      <span class="string">"php"</span>: <span class="string">"&gt;=8.0"</span>
+      },
+      <span class="string">"require-dev"</span>: {
+      <span class="string">"phpunit/phpunit"</span>: <span class="string">"^9.0"</span>
+      }
+      }
+    </div>
+
+    <div class="warning-box">
+      <h4>⚙️ Configuración del autoloader</h4>
+      <ol>
+        <li><strong>Ejecutar:</strong> <code>composer install</code> para generar el autoloader</li>
+        <li><strong>Incluir:</strong> <code>require_once 'vendor/autoload.php';</code> en tu archivo principal</li>
+        <li><strong>Actualizar:</strong> <code>composer dump-autoload</code> después de cambios</li>
+      </ol>
+    </div>
+
+    <h3>Ejemplo completo de proyecto con namespaces</h3>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Archivo: index.php</span>
+      <span class="keyword">require_once</span> <span class="string">'vendor/autoload.php'</span>;
+
+      <span class="comment">// Importar las clases necesarias</span>
+      <span class="keyword">use</span> <span class="variable">App\Controllers\UserController</span>;
+      <span class="keyword">use</span> <span class="variable">App\Models\Usuario</span>;
+      <span class="keyword">use</span> <span class="variable">App\Utils\Validator</span>;
+
+      <span class="keyword">echo</span> <span class="string">"=== DEMO NAMESPACES Y AUTOLOADING ===\n\n"</span>;
+
+      <span class="comment">// Crear controlador</span>
+      <span class="variable">$controller</span> = <span class="keyword">new</span> <span class="variable">UserController</span>();
+
+      <span class="keyword">try</span> {
+      <span class="comment">// Crear usuarios</span>
+      <span class="keyword">echo</span> <span class="string">"Creando usuarios:\n"</span>;
+      <span class="variable">$usuario1</span> = <span class="variable">$controller</span>-&gt;<span class="variable">crearUsuario</span>(<span class="string">"Ana García"</span>, <span
+        class="string">"ana@email.com"</span>);
+      <span class="variable">$usuario2</span> = <span class="variable">$controller</span>-&gt;<span class="variable">crearUsuario</span>(<span class="string">"Luis Pérez"</span>, <span
+        class="string">"luis@empresa.com"</span>);
+
+      <span class="keyword">echo</span> <span class="string">"\nMostrando información:\n"</span>;
+      <span class="variable">$controller</span>-&gt;<span class="variable">mostrarUsuario</span>(<span class="variable">$usuario1</span>);
+      <span class="variable">$controller</span>-&gt;<span class="variable">mostrarUsuario</span>(<span class="variable">$usuario2</span>);
+
+      <span class="comment">// Probar validaciones directamente</span>
+      <span class="keyword">echo</span> <span class="string">"\nProbando validaciones:\n"</span>;
+      <span class="variable">$emails</span> = [<span class="string">'valido@email.com'</span>, <span class="string">'invalido-email'</span>, <span class="string">'test@domain.co'</span>];
+      <span class="keyword">foreach</span> (<span class="variable">$emails</span> <span class="keyword">as</span> <span class="variable">$email</span>) {
+      <span class="variable">$esValido</span> = <span class="variable">Validator</span>::<span class="variable">validarEmail</span>(<span class="variable">$email</span>) ? <span
+        class="string">'✅'</span> : <span class="string">'❌'</span>;
+      <span class="keyword">echo</span> <span class="variable">$esValido</span> . <span class="string">" "</span> . <span class="variable">$email</span> . <span class="string">"\n"</span>;
+      }
+
+      <span class="comment">// Intentar crear usuario con email inválido</span>
+      <span class="keyword">echo</span> <span class="string">"\nIntentando crear usuario con email inválido:\n"</span>;
+      <span class="variable">$controller</span>-&gt;<span class="variable">crearUsuario</span>(<span class="string">"Usuario Test"</span>, <span class="string">"email-invalido"</span>);
+
+      } <span class="keyword">catch</span> (Exception <span class="variable">$e</span>) {
+      <span class="keyword">echo</span> <span class="string">"❌ Error: "</span> . <span class="variable">$e</span>-&gt;<span class="variable">getMessage</span>() . <span class="string">"\n"</span>;
+      }
+
+      <span class="comment">// Demostrar uso con nombres completos (sin use)</span>
+      <span class="keyword">echo</span> <span class="string">"\nUsando nombres completos de clase:\n"</span>;
+      <span class="variable">$usuarioDirecto</span> = <span class="keyword">new</span> \<span class="variable">App</span>\<span class="variable">Models</span>\<span
+        class="variable">Usuario</span>(<span class="string">"Usuario Directo"</span>, <span class="string">"directo@email.com"</span>);
+      <span class="keyword">echo</span> <span class="string">"👤 "</span> . <span class="variable">$usuarioDirecto</span>-&gt;<span class="variable">obtenerNombre</span>() . <span class="string">"
+        creado directamente\n"</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Subnamespaces y organización avanzada</h3>
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="comment">// Archivo: src/Database/Connections/Connection.php</span>
+      <span class="keyword">namespace</span> <span class="variable">App\Database\Connections</span>;
+
+      <span class="keyword">class</span> <span class="variable">Connection</span> {
+      <span class="keyword">public function</span> <span class="variable">connect</span>() {
+      <span class="keyword">echo</span> <span class="string">"Conectando a la base de datos...\n"</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Conclusión sobre Namespaces y Autoloading</h3>
+    <ul>
+      <li>Namespaces organizan el código y evitan conflictos de nombres</li>
+      <li>PSR-4 es el estándar para autoloading basado en namespaces</li>
+      <li>Composer facilita la gestión y carga automática de clases</li>
+      <li>Usar namespaces mejora la mantenibilidad y escalabilidad</li>
+    </ul>
+
+    <div class="exercise-box">
+      <h4>🏃‍♂️ Ejercicio práctico</h4>
+      <p><strong>Crea un proyecto con namespaces para:</strong></p>
+      <ol>
+        <li>Modelos: Usuario, Producto</li>
+        <li>Controladores: UsuarioController</li>
+        <li>Utilidades: Validator con métodos estáticos</li>
+        <li>Configura Composer para autoloading PSR-4</li>
+        <li>Prueba la creación y uso de clases con namespaces</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="chapter" id="patrones">
+    <h2>🎨 8. Patrones de Diseño Comunes</h2>
+
+    <h3>Introducción a los patrones de diseño</h3>
+    <p>
+      Los <strong>patrones de diseño</strong> son soluciones reutilizables a problemas comunes en el desarrollo de software.
+      Ayudan a crear código más limpio, mantenible y escalable.
+    </p>
+
+    <h3>Singleton Pattern</h3>
+    <p>
+      El patrón <strong>Singleton</strong> asegura que una clase tenga una única instancia y proporciona un punto global de acceso a ella.
+      Es útil para conexiones a bases de datos, manejadores de configuración, etc.
+    </p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">class</span> <span class="variable">DatabaseSingleton</span> {
+      <span class="keyword">private static</span> <span class="variable">$instance</span> = <span class="keyword">null</span>;
+      <span class="keyword">private</span> <span class="variable">$conexion</span>;
+
+      <span class="keyword">private function</span> <span class="variable">__construct</span>() {
+      <span class="comment">// Inicializar conexión</span>
+      <span class="keyword">echo</span> <span class="string">"Conexión a base de datos creada\n"</span>;
+      }
+
+      <span class="keyword">public static function</span> <span class="variable">getInstance</span>() {
+      <span class="keyword">if</span> (<span class="keyword">self</span>::<span class="variable">$instance</span> === <span class="keyword">null</span>) {
+      <span class="keyword">self</span>::<span class="variable">$instance</span> = <span class="keyword">new</span> <span class="keyword">self</span>();
+      }
+      <span class="keyword">return</span> <span class="keyword">self</span>::<span class="variable">$instance</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">query</span>(<span class="variable">$sql</span>) {
+      <span class="keyword">echo</span> <span class="string">"Ejecutando consulta: "</span> . <span class="variable">$sql</span> . <span class="string">"\n"</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Factory Pattern</h3>
+    <p>
+      El patrón <strong>Factory</strong> proporciona una interfaz para crear objetos sin especificar la clase exacta.
+      Facilita la creación de objetos complejos y mejora la flexibilidad.
+    </p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">interface</span> <span class="variable">Vehiculo</span> {
+      <span class="keyword">public function</span> <span class="variable">conducir</span>();
+      }
+
+      <span class="keyword">class</span> <span class="variable">Auto</span> <span class="keyword">implements</span> <span class="variable">Vehiculo</span> {
+      <span class="keyword">public function</span> <span class="variable">conducir</span>() {
+      <span class="keyword">echo</span> <span class="string">"Conduciendo un auto\n"</span>;
+      }
+      }
+
+      <span class="keyword">class</span> <span class="variable">Moto</span> <span class="keyword">implements</span> <span class="variable">Vehiculo</span> {
+      <span class="keyword">public function</span> <span class="variable">conducir</span>() {
+      <span class="keyword">echo</span> <span class="string">"Conduciendo una moto\n"</span>;
+      }
+      }
+
+      <span class="keyword">class</span> <span class="variable">VehiculoFactory</span> {
+      <span class="keyword">public static function</span> <span class="variable">crearVehiculo</span>(<span class="variable">$tipo</span>): <span class="variable">Vehiculo</span> {
+      <span class="keyword">switch</span> (<span class="variable">$tipo</span>) {
+      <span class="keyword">case</span> <span class="string">'auto'</span>:
+      <span class="keyword">return</span> <span class="keyword">new</span> <span class="variable">Auto</span>();
+      <span class="keyword">case</span> <span class="string">'moto'</span>:
+      <span class="keyword">return</span> <span class="keyword">new</span> <span class="variable">Moto</span>();
+      <span class="keyword">default</span>:
+      <span class="keyword">throw new</span> \Exception(<span class="string">'Tipo de vehículo no soportado'</span>);
+      }
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Observer Pattern</h3>
+    <p>
+      El patrón <strong>Observer</strong> define una dependencia uno-a-muchos entre objetos, de modo que cuando uno cambia,
+      todos sus dependientes son notificados automáticamente.
+    </p>
+
+    <div class="code-block">
+      <span class="keyword">&lt;?php</span>
+      <span class="keyword">interface</span> <span class="variable">Observer</span> {
+      <span class="keyword">public function</span> <span class="variable">actualizar</span>(<span class="variable">$mensaje</span>);
+      }
+
+      <span class="keyword">class</span> <span class="variable">Sujeto</span> {
+      <span class="keyword">private</span> <span class="variable">$observers</span> = [];
+
+      <span class="keyword">public function</span> <span class="variable">agregarObserver</span>(<span class="variable">Observer</span> <span class="variable">$observer</span>) {
+      <span class="variable">$this</span>-&gt;<span class="variable">observers</span>[] = <span class="variable">$observer</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">notificar</span>(<span class="variable">$mensaje</span>) {
+      <span class="keyword">foreach</span> (<span class="variable">$this</span>-&gt;<span class="variable">observers</span> <span class="keyword">as</span> <span class="variable">$observer</span>) {
+      <span class="variable">$observer</span>-&gt;<span class="variable">actualizar</span>(<span class="variable">$mensaje</span>);
+      }
+      }
+      }
+
+      <span class="keyword">class</span> <span class="variable">ObserverConcreto</span> <span class="keyword">implements</span> <span class="variable">Observer</span> {
+      <span class="keyword">private</span> <span class="variable">$nombre</span>;
+
+      <span class="keyword">public function</span> <span class="variable">__construct</span>(<span class="variable">$nombre</span>) {
+      <span class="variable">$this</span>-&gt;<span class="variable">nombre</span> = <span class="variable">$nombre</span>;
+      }
+
+      <span class="keyword">public function</span> <span class="variable">actualizar</span>(<span class="variable">$mensaje</span>) {
+      <span class="keyword">echo</span> <span class="variable">$this</span>-&gt;<span class="variable">nombre</span> . <span class="string">" recibió mensaje: "</span> . <span
+        class="variable">$mensaje</span> . <span class="string">"\n"</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>¿Cuándo usar cada patrón?</h3>
+    <ul>
+      <li><strong>Singleton:</strong> Cuando necesitas una única instancia global (ej. conexión BD)</li>
+      <li><strong>Factory:</strong> Para crear objetos sin acoplar código a clases concretas</li>
+      <li><strong>Observer:</strong> Para notificar cambios a múltiples objetos dependientes</li>
+    </ul>
+    <h4>Estos tres patrones puedes ser muy útiles para el desarrollo del proyecto Draftosaurus. Puedes profundizar en implementación de patrones de diseño en la documentación oficial
+      de PHP o en libros especializados como "Design Patterns: Elements of Reusable Object-Oriented Software". También puedes crear tu propia guía de aprendizaje
+      con tu asistente de IA preferido.
+    </h4>
+
+    <!-- <div class="exercise-box">
+      <h4>🏃‍♂️ Ejercicio práctico</h4>
+      <p><strong>Implementa un sistema de eventos usando Observer:</strong></p>
+      <ol>
+        <li>Crea una clase Evento que extienda Sujeto</li>
+        <li>Crea observadores que reaccionen a eventos específicos</li>
+        <li>Simula la notificación de eventos y la respuesta de observadores</li>
+      </ol>
+    </div> -->
+  </div>
+</body>
+
+</html>
